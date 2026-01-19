@@ -1,0 +1,17 @@
+server:
+  port: ${services.ports.gateway}
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-route
+          # DIQQAT: Bu yerda port aniq ko'rsatilishi shart!
+          # Agar o'zgaruvchi ishlatmoqchi bo'lsangiz: http://${services.hosts.user}:${services.ports.user}
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/v1/users/**
+        - id: course-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/courses/**

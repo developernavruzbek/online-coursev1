@@ -1,0 +1,11 @@
+services:
+  hosts:
+    payment: http://localhost:8081
+    gateway: http://localhost:8080
+    user: http://localhost:8084
+    course: http://localhost:8085
+  ports:
+    payment: 8081
+    gateway: 8080
+    user: 8084
+    course: 8085
