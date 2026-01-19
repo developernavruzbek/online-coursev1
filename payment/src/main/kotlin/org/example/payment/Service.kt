@@ -20,10 +20,13 @@ class PaymentServiceImpl(
 
     @Transactional
     override fun createPayment(request: PaymentCreateRequest): PaymentResponse {
-        // User va Course mavjudligini tekshirish
+
         val user = userClient.getUserById(request.userId)
         val course = courseClient.getCourseById(request.courseId)
-
+        val existingPayment = repository.findByUserIdAndCourseId(request.userId, request.courseId)
+        if (existingPayment != null) {
+            throw RuntimeException("User has already paid for this course")
+        }
         val payment = Payment(
             userId = user.id,
             courseId = course.id,

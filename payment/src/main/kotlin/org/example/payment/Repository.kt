@@ -54,4 +54,5 @@ class BaseRepositoryImpl<T : BaseEntity>(
 interface PaymentRepository : BaseRepository<Payment> {
     fun findAllByUserId(userId: Long): List<Payment>
     fun findAllByCourseId(courseId: Long): List<Payment>
+    fun findByUserIdAndCourseId(userId: Long, courseId: Long): Payment?
 }
